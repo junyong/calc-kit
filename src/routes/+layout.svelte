@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '#lib/styles/base.css';
 	import { onMount } from 'svelte';
 	import { pwaInfo } from 'virtual:pwa-info';
 	import type { LayoutProps } from './$types';
