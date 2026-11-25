@@ -25,6 +25,7 @@ export const tools: Tool[] = [
 		name: '대출',
 		desc: '월 상환금 · 총 이자',
 		icon: 'M3 10l9-6 9 6M5 10v9M19 10v9M9.5 10v9M14.5 10v9M3 21h18',
+		route: '/loan',
 		pinned: true
 	},
 	{
