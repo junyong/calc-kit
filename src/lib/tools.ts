@@ -29,6 +29,13 @@ export const tools: Tool[] = [
 		pinned: true
 	},
 	{
+		slug: 'exchange',
+		name: '환율',
+		desc: '직접 입력한 환율로 환산',
+		icon: 'M4 8h14l-4-4M20 16H6l4 4',
+		route: '/exchange'
+	},
+	{
 		slug: 'unit',
 		name: '단위 변환',
 		desc: '길이 · 무게 · 넓이 외',
