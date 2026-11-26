@@ -32,7 +32,8 @@ export const tools: Tool[] = [
 		slug: 'unit',
 		name: '단위 변환',
 		desc: '길이 · 무게 · 넓이 외',
-		icon: 'M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4'
+		icon: 'M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4',
+		route: '/unit'
 	},
 	{
 		slug: 'discount',
@@ -52,19 +53,22 @@ export const tools: Tool[] = [
 		slug: 'date',
 		name: '날짜',
 		desc: 'D-Day · 기념일',
-		icon: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'
+		icon: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+		route: '/date'
 	},
 	{
 		slug: 'hex',
 		name: '16진수',
 		desc: '10진수 ↔ 16진수',
-		icon: 'M9 4L7 20M17 4l-2 16M4 9h16M3 15h16'
+		icon: 'M9 4L7 20M17 4l-2 16M4 9h16M3 15h16',
+		route: '/hex'
 	},
 	{
 		slug: 'savings',
 		name: '예적금',
 		desc: '이자 계산',
-		icon: 'M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5'
+		icon: 'M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5',
+		route: '/savings'
 	},
 	{
 		slug: 'vat',

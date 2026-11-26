@@ -61,3 +61,36 @@ select:focus-visible {
 		transition: none;
 	}
 }
+
+/*
+ * Shared field chrome for DateField, SelectField and TextField:
+ * a caption label above a pill-shaped control.
+ */
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xs);
+}
+
+.field-label {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.29;
+	letter-spacing: -0.224px;
+	color: var(--text-secondary);
+}
+
+.pill {
+	width: 100%;
+	min-width: 0;
+	height: 44px;
+	padding: 0 20px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-pill);
+	background: var(--surface);
+	color: var(--text);
+	font: inherit;
+	font-size: 17px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}

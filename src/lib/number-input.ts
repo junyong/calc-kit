@@ -4,7 +4,17 @@
  */
 
 /** Cleans typed text into a raw value. `decimals` 0 means integers only. */
-export function sanitize(text: string, decimals: number, maxIntDigits: number): string {
+export function sanitize(
+	text: string,
+	decimals: number,
+	maxIntDigits: number,
+	allowNegative = false
+): string {
+	const sign = allowNegative && /^\s*[-−]/.test(text) ? '-' : '';
+	return sign + sanitizeUnsigned(text, decimals, maxIntDigits);
+}
+
+function sanitizeUnsigned(text: string, decimals: number, maxIntDigits: number): string {
 	const cleaned = text.replace(decimals === 0 ? /\D/g : /[^\d.]/g, '');
 	const [whole = '', ...rest] = cleaned.split('.');
 	let int = whole.slice(0, maxIntDigits).replace(/^0+(?=\d)/, '');
@@ -22,10 +32,10 @@ export function display(raw: string): string {
 
 /** Caret index in `formatted` after the same number of digits/points as `before`. */
 export function caretAfter(formatted: string, before: string): number {
-	const count = before.replace(/[^\d.]/g, '').length;
+	const count = before.replace(/[^\d.\-−]/g, '').length;
 	let i = 0;
 	for (let seen = 0; i < formatted.length && seen < count; i++) {
-		if (/[\d.]/.test(formatted[i])) seen++;
+		if (/[\d.-]/.test(formatted[i])) seen++;
 	}
 	return i;
 }

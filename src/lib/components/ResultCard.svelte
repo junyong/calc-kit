@@ -25,13 +25,16 @@
 		/** Rendered between the headline and the rows, e.g. a proportion bar. */
 		children?: Snippet;
 	} = $props();
+
+	// Shrink long figures (big numbers, dates) so they fit on one line where possible.
+	const size = $derived((value?.length ?? 0) > 22 ? 24 : (value?.length ?? 0) > 14 ? 32 : 40);
 </script>
 
 <section aria-labelledby="result-title">
 	<!-- Announce only the headline: the whole card would be re-read on every keystroke. -->
 	<div class="headline" aria-live="polite">
 		<h2 id="result-title">{label}</h2>
-		<p class="value">
+		<p class="value" style:font-size="{size}px">
 			{#if value === null}—{:else}{value}{#if unit}<span>{unit}</span>{/if}{/if}
 		</p>
 		<p class="note">{note}</p>
@@ -125,14 +128,18 @@
 	}
 
 	dt {
+		flex-shrink: 0;
 		display: flex;
 		align-items: center;
 		gap: var(--space-xs);
 	}
 
 	dd {
+		min-width: 0;
 		margin: 0;
 		text-align: right;
+		/* Long values such as binary numbers wrap instead of overflowing. */
+		overflow-wrap: anywhere;
 	}
 
 	.dot {

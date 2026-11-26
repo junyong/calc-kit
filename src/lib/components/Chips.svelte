@@ -2,10 +2,10 @@
 <script lang="ts">
 	type Chip = { label: string; onclick: () => void; pressed?: boolean };
 
-	let { items }: { items: Chip[] } = $props();
+	let { items, cols }: { items: Chip[]; cols?: number } = $props();
 </script>
 
-<div class="chips" style:--cols={items.length}>
+<div class="chips" style:--cols={cols ?? items.length}>
 	{#each items as item (item.label)}
 		<button type="button" aria-pressed={item.pressed} onclick={item.onclick}>{item.label}</button>
 	{/each}

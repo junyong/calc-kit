@@ -16,6 +16,7 @@
 		step,
 		min = 0,
 		max = Infinity,
+		allowNegative = false,
 		hint,
 		children
 	}: {
@@ -29,6 +30,7 @@
 		step?: { size: number; label: string };
 		min?: number;
 		max?: number;
+		allowNegative?: boolean;
 		hint?: string;
 		/** Extra controls under the field, such as quick-pick chips. */
 		children?: Snippet;
@@ -37,7 +39,7 @@
 	function onInput(e: Event & { currentTarget: HTMLInputElement }) {
 		const el = e.currentTarget;
 		const before = el.value.slice(0, el.selectionStart ?? el.value.length);
-		value = sanitize(el.value, decimals, maxIntDigits);
+		value = sanitize(el.value, decimals, maxIntDigits, allowNegative);
 		// Rewrite even when `value` did not change, so rejected characters disappear.
 		el.value = display(value);
 		const caret = caretAfter(el.value, before);

@@ -13,6 +13,13 @@ describe('sanitize', () => {
 		expect(sanitize('.5', 2, 3)).toBe('0.5');
 	});
 
+	it('keeps a leading minus only when negatives are allowed', () => {
+		expect(sanitize('-40', 0, 3)).toBe('40');
+		expect(sanitize('−40.5', 1, 3, true)).toBe('-40.5');
+		expect(sanitize('4-0', 0, 3, true)).toBe('40');
+		expect(sanitize('-', 0, 3, true)).toBe('-');
+	});
+
 	it('strips leading zeros and limits integer digits', () => {
 		expect(sanitize('007', 0, 13)).toBe('7');
 		expect(sanitize('0', 0, 13)).toBe('0');
@@ -24,6 +31,7 @@ describe('display and caret', () => {
 	it('groups the integer part only', () => {
 		expect(display('1234567.125')).toBe('1,234,567.125');
 		expect(display('')).toBe('');
+		expect(display('-1234')).toBe('-1,234');
 	});
 
 	it('keeps the caret after the same digit', () => {
