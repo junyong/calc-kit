@@ -38,13 +38,15 @@ export const tools: Tool[] = [
 		slug: 'discount',
 		name: '할인',
 		desc: '할인가 계산',
-		icon: 'M3 12V4h8l9 9-8 8zM7.5 7.5h.01'
+		icon: 'M3 12V4h8l9 9-8 8zM7.5 7.5h.01',
+		route: '/discount'
 	},
 	{
 		slug: 'percent',
 		name: '퍼센트',
 		desc: '증감률 · 비율',
-		icon: 'M19 5L5 19M6.5 4a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM17.5 15a2.5 2.5 0 110 5 2.5 2.5 0 010-5z'
+		icon: 'M19 5L5 19M6.5 4a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM17.5 15a2.5 2.5 0 110 5 2.5 2.5 0 010-5z',
+		route: '/percent'
 	},
 	{
 		slug: 'date',
@@ -68,12 +70,14 @@ export const tools: Tool[] = [
 		slug: 'vat',
 		name: '부가세',
 		desc: 'VAT 계산',
-		icon: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6'
+		icon: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
+		route: '/vat'
 	},
 	{
 		slug: 'tip',
 		name: '팁',
 		desc: '팁 · 더치페이',
-		icon: 'M8 8a3 3 0 106 0 3 3 0 00-6 0M3 20c0-3 2.5-5 6-5s6 2 6 5M16 11a2.5 2.5 0 100-5M18 15c2 .5 3 2 3 5'
+		icon: 'M8 8a3 3 0 106 0 3 3 0 00-6 0M3 20c0-3 2.5-5 6-5s6 2 6 5M16 11a2.5 2.5 0 100-5M18 15c2 .5 3 2 3 5',
+		route: '/tip'
 	}
 ];

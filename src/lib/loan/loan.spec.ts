@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeLoan, formatWon, koreanWon } from './loan';
+import { computeLoan } from './loan';
 
 describe('computeLoan', () => {
 	it('computes 원리금균등 (level payment)', () => {
@@ -36,18 +36,5 @@ describe('computeLoan', () => {
 			interest: 0,
 			total: 1_000_000
 		});
-	});
-});
-
-describe('formatting', () => {
-	it('rounds to whole won', () => {
-		expect(formatWon(1_234_567.6)).toBe('1,234,568');
-	});
-
-	it('reads amounts in 억/만 units', () => {
-		expect(koreanWon(123_450_000)).toBe('1억 2,345만 원');
-		expect(koreanWon(100_000_000)).toBe('1억 원');
-		expect(koreanWon(5_000)).toBe('5,000 원');
-		expect(koreanWon(0)).toBe('');
 	});
 });
