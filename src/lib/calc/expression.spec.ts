@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { evaluate, formatNumber, preview, prettyExpr, press, type Key } from './expression';
+import {
+	evaluate,
+	formatNumber,
+	keyFromKeyboard,
+	preview,
+	prettyExpr,
+	press,
+	type Key
+} from './expression';
 
 const type = (keys: Key[]) => keys.reduce((s, k) => press(s, k), { expr: '', done: false });
 
@@ -61,5 +69,24 @@ describe('formatting', () => {
 		expect(preview({ expr: '1280×12', done: false })).toBe('= 15,360');
 		expect(preview({ expr: '1280', done: false })).toBe('');
 		expect(preview({ expr: '2+', done: false })).toBe('= 2');
+	});
+});
+
+describe('keyboard', () => {
+	it('maps PC keys to keypad keys', () => {
+		expect(keyFromKeyboard('7')).toBe('7');
+		expect(keyFromKeyboard('-')).toBe('−');
+		expect(keyFromKeyboard('*')).toBe('×');
+		expect(keyFromKeyboard('/')).toBe('÷');
+		expect(keyFromKeyboard('(')).toBe('()');
+		expect(keyFromKeyboard('Enter')).toBe('=');
+		expect(keyFromKeyboard('Backspace')).toBe('del');
+		expect(keyFromKeyboard('Escape')).toBe('AC');
+	});
+
+	it('ignores unrelated keys', () => {
+		expect(keyFromKeyboard('a')).toBeNull();
+		expect(keyFromKeyboard('Tab')).toBeNull();
+		expect(keyFromKeyboard('F5')).toBeNull();
 	});
 });

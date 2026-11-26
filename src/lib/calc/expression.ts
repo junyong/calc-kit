@@ -149,3 +149,28 @@ export function press(state: CalcState, key: Key): CalcState {
 
 	return { expr: expr.slice(0, MAX_LENGTH), done: false };
 }
+
+const KEYBOARD: Record<string, Key | '='> = {
+	'.': '.',
+	',': '.',
+	'+': '+',
+	'-': '−',
+	'*': '×',
+	x: '×',
+	X: '×',
+	'/': '÷',
+	'%': '%',
+	'(': '()',
+	')': '()',
+	Enter: '=',
+	'=': '=',
+	Backspace: 'del',
+	Delete: 'AC',
+	Escape: 'AC'
+};
+
+/** Maps a KeyboardEvent.key to a keypad key, or null when the key is not used. */
+export function keyFromKeyboard(key: string): Key | '=' | null {
+	if (/^[0-9]$/.test(key)) return key as Key;
+	return KEYBOARD[key] ?? null;
+}

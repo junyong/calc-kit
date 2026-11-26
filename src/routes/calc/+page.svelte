@@ -4,6 +4,7 @@
 	import {
 		evaluate,
 		formatNumber,
+		keyFromKeyboard,
 		preview,
 		prettyExpr,
 		press,
@@ -84,6 +85,19 @@
 		}
 	}
 
+	function onKeydown(event: KeyboardEvent) {
+		if (event.ctrlKey || event.metaKey || event.altKey) return;
+		if (sheetOpen) {
+			if (event.key === 'Escape') sheetOpen = false;
+			return;
+		}
+		const key = keyFromKeyboard(event.key);
+		if (key === null) return;
+		// Stop Enter from also clicking a keypad button that still has focus.
+		event.preventDefault();
+		onKey(key);
+	}
+
 	function loadEntry(entry: Entry) {
 		calc = { expr: entry.raw, done: true };
 		sheetOpen = false;
@@ -94,6 +108,8 @@
 		saveHistory();
 	}
 </script>
+
+<svelte:window onkeydown={onKeydown} />
 
 <svelte:head>
 	<title>일반 계산기</title>
