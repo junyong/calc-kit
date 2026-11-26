@@ -64,13 +64,6 @@ export const tools: Tool[] = [
 		route: '/date'
 	},
 	{
-		slug: 'hex',
-		name: '16진수',
-		desc: '10진수 ↔ 16진수',
-		icon: 'M9 4L7 20M17 4l-2 16M4 9h16M3 15h16',
-		route: '/hex'
-	},
-	{
 		slug: 'savings',
 		name: '예적금',
 		desc: '이자 계산',

@@ -63,7 +63,7 @@ select:focus-visible {
 }
 
 /*
- * Shared field chrome for DateField, SelectField and TextField:
+ * Shared field chrome for DateField and SelectField:
  * a caption label above a pill-shaped control.
  */
 .field {
