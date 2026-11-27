@@ -36,6 +36,13 @@ export const tools: Tool[] = [
 		route: '/exchange'
 	},
 	{
+		slug: 'amount',
+		name: '금액 읽기',
+		desc: '숫자를 한글 금액으로',
+		icon: 'M4 7h16M4 12h16M4 17h10',
+		route: '/amount'
+	},
+	{
 		slug: 'unit',
 		name: '단위 변환',
 		desc: '길이 · 무게 · 넓이 외',
