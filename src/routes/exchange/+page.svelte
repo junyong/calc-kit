@@ -6,9 +6,10 @@
 	import Segmented from '#lib/components/Segmented.svelte';
 	import ToolPage from '#lib/components/ToolPage.svelte';
 	import { convertCurrency, currencies, type Direction } from '#lib/exchange/exchange.ts';
-	import { formatDecimal, formatWon, koreanWon } from '#lib/format.ts';
+	import { formatDecimal, formatWon, koreanAmount, koreanWon } from '#lib/format.ts';
 
 	const RATES_KEY = 'exchange.rates';
+	const MAX_AMOUNT = 9_999_999_999_999;
 
 	let code = $state('USD');
 	let direction = $state<Direction>('toWon');
@@ -28,6 +29,16 @@
 
 	const foreign = (n: number) => `${formatDecimal(n, currency.decimals)} ${currency.code}`;
 	const won = (n: number) => `${formatWon(n)}원`;
+	/** Korean reading of an amount in either currency: "33억 USD", "4조 4,401억 5,000만 원". */
+	const reading = (n: number, toWon: boolean) =>
+		toWon ? koreanWon(n) : `${koreanAmount(n) || '0'} ${currency.code}`;
+	const amountDecimals = $derived(direction === 'toWon' ? currency.decimals : 0);
+
+	/** "33" then ×억 gives 33억, so large amounts need no counting of zeros. */
+	function scale(factor: number) {
+		const next = Number((value * factor).toFixed(amountDecimals));
+		amount = String(Math.min(next, MAX_AMOUNT));
+	}
 
 	onMount(() => {
 		try {
@@ -71,6 +82,10 @@
 				{
 					label: '입력 금액',
 					value: missing ? '—' : direction === 'toWon' ? foreign(value) : won(value)
+				},
+				{
+					label: '한글 금액',
+					value: missing || converted === null ? '—' : reading(converted, direction === 'toWon')
 				}
 			]}
 		/>
@@ -113,10 +128,16 @@
 		label={direction === 'toWon' ? `금액 (${currency.name})` : '금액 (원화)'}
 		unit={direction === 'toWon' ? currency.code : '원'}
 		bind:value={amount}
-		decimals={direction === 'toWon' ? currency.decimals : 0}
-		hint={direction === 'toWon' ? undefined : koreanWon(value)}
+		decimals={amountDecimals}
+		hint={value >= 10_000 ? reading(value, direction === 'toForeign') : undefined}
 	>
-		<Chips items={[{ label: '지우기', onclick: () => (amount = '') }]} />
+		<Chips
+			items={[
+				{ label: '×만', onclick: () => scale(10_000) },
+				{ label: '×억', onclick: () => scale(100_000_000) },
+				{ label: '지우기', onclick: () => (amount = '') }
+			]}
+		/>
 	</NumberField>
 </ToolPage>
 
