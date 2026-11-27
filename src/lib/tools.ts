@@ -8,6 +8,7 @@ export type Tool = {
 	icon: string;
 	/** Set once the calculator page exists; until then the home card is shown disabled. */
 	route?: RouteId;
+	/** Shown under 자주 쓰는 until the home screen has usage history. */
 	pinned?: boolean;
 };
 

@@ -1,9 +1,19 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { tools } from '#lib/tools.ts';
+	import { loadUsage, pickFrequent, recordUse, type Usage } from '#lib/usage.ts';
 
-	const pinned = tools.filter((t) => t.pinned);
-	const rest = tools.filter((t) => !t.pinned);
+	const FREQUENT_LIMIT = 2;
+
+	// Usage lives in this browser only, so the prerendered page starts with the defaults.
+	let usage = $state<Usage>({});
+	onMount(() => (usage = loadUsage()));
+
+	const defaults = tools.filter((t) => t.pinned);
+	const pinned = $derived(pickFrequent(tools, usage, defaults, FREQUENT_LIMIT));
+	// The full list keeps every calculator in a fixed place, even ones shown above.
+	const rest = tools;
 </script>
 
 <svelte:head>
@@ -37,7 +47,12 @@
 		<div class="grid">
 			{#each pinned as tool, i (tool.slug)}
 				{#if tool.route}
-					<a class="card tile" class:alt={i % 2 === 1} href={resolve(tool.route)}>
+					<a
+						class="card tile"
+						class:alt={i % 2 === 1}
+						href={resolve(tool.route)}
+						onclick={() => recordUse(tool.slug)}
+					>
 						<span class="icon">{@render icon(tool.icon, 28)}</span>
 						<span class="label">
 							<span class="name">{tool.name}</span>
@@ -62,7 +77,7 @@
 		<div class="grid">
 			{#each rest as tool (tool.slug)}
 				{#if tool.route}
-					<a class="card plain" href={resolve(tool.route)}>
+					<a class="card plain" href={resolve(tool.route)} onclick={() => recordUse(tool.slug)}>
 						<span class="icon">{@render icon(tool.icon, 24)}</span>
 						<span class="label">
 							<span class="name">{tool.name}</span>
