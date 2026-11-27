@@ -12,7 +12,9 @@ export default defineConfig({
 						filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 				},
 				// Every page is prerendered to static files; no server at runtime.
-				adapter: adapter()
+				adapter: adapter(),
+				// GitHub Pages serves the site under /<repo>; the deploy workflow sets BASE_PATH.
+				paths: { base: (process.env.BASE_PATH ?? '') as '' | `/${string}` }
 			},
 			{
 				registerType: 'autoUpdate',
@@ -22,17 +24,16 @@ export default defineConfig({
 					short_name: '계산기',
 					description: '서버 없이 동작하는 다용도 계산기',
 					lang: 'ko',
-					start_url: '/',
 					display: 'standalone',
 					background_color: '#f5f5f7',
 					theme_color: '#f5f5f7',
 					icons: [
-						{ src: '/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
-						{ src: '/pwa-64x64.png', sizes: '64x64', type: 'image/png' },
-						{ src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
-						{ src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+						{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+						{ src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
+						{ src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+						{ src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
 						{
-							src: '/maskable-icon-512x512.png',
+							src: 'maskable-icon-512x512.png',
 							sizes: '512x512',
 							type: 'image/png',
 							purpose: 'maskable'
